@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { formatRemainingDistance } from '../utils/routeSimulation.js';
 
 export default function ActiveEmergencyCard({
@@ -22,6 +23,9 @@ export default function ActiveEmergencyCard({
   onChooseAmbulance,
   onLeave,
 }) {
+  // On a phone the card is small, so that the map can be seen
+  const [showDetails, setShowDetails] = useState(false);
+
   if (!emergency) {
     return null;
   }
@@ -66,7 +70,9 @@ export default function ActiveEmergencyCard({
 
   return (
     <section
-      className="rr-active-emergency-card"
+      className={`rr-active-emergency-card ${
+        showDetails ? '' : 'rr-details-closed'
+      }`}
       role="status"
       aria-live="polite"
       aria-label="Active emergency and ambulance tracking panel"
@@ -92,6 +98,22 @@ export default function ActiveEmergencyCard({
         {isSimulating && (
           <span className="rr-sim-mode-status">SIMULATION MODE ACTIVE</span>
         )}
+      </div>
+
+      {/* Only on a phone: one short line and the button for the rest */}
+      <div className="rr-phone-line">
+        <span>
+          {emergency.ambulance}
+          {displayedRemaining ? ` · ${displayedRemaining} left` : ''}
+        </span>
+        <button
+          type="button"
+          className="rr-panel-btn"
+          aria-expanded={showDetails}
+          onClick={() => setShowDetails(!showDetails)}
+        >
+          {showDetails ? 'Hide details' : 'Show details'}
+        </button>
       </div>
 
       <div className="rr-active-emergency-meta">

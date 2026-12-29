@@ -1569,7 +1569,7 @@ export default function App() {
   const isBannerWarningOnly = Boolean(statusNotice && !gpsError && isOnline);
 
   return (
-    <main className="rr-map-shell">
+    <main className={`rr-map-shell ${shownEmergency ? 'rr-on-trip' : ''}`}>
       <NavigationMap
         hospitals={hospitals}
         selectedHospital={shownHospital}

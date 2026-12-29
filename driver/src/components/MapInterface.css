@@ -2979,3 +2979,46 @@
   background: #2563eb;
   color: #ffffff;
 }
+
+/* Phone: keep the map free during a trip */
+.rr-phone-line {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .rr-phone-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .rr-details-closed .rr-active-emergency-meta,
+  .rr-details-closed .rr-watch-box,
+  .rr-details-closed .rr-sim-mode-status,
+  .rr-details-closed ~ .rr-junction-card .rr-junction-header,
+  .rr-details-closed ~ .rr-junction-card .rr-junction-row:nth-child(n + 2),
+  .rr-on-trip .rr-compact-demo-btn {
+    display: none;
+  }
+
+  .rr-details-closed ~ .rr-junction-card {
+    padding: 6px;
+  }
+
+  /* The ambulance is in the middle of the map, so stay below the middle */
+  .rr-on-trip .rr-emergency-dock-stack {
+    max-height: 41dvh;
+  }
+
+  .rr-on-trip .rr-active-emergency-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rr-on-trip .rr-map-controls {
+    top: 72px;
+    transform: none;
+  }
+}

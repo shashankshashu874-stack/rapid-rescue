@@ -235,7 +235,8 @@ function AmbulanceMarker({
     // The trip has just started: zoom in to the ambulance
     if (zoomedTripRef.current !== emergencyId) {
       zoomedTripRef.current = emergencyId;
-      map.flyTo([position.lat, position.lon], DRIVING_ZOOM, { duration: 1 });
+      map.setView([position.lat, position.lon], DRIVING_ZOOM, { animate: false });
+      lastManualInteractionAtRef.current = 0; // this zoom was not made by the driver
       return;
     }
 
@@ -379,6 +380,7 @@ function MapCameraController({
   routeCoordinates,
   focusRequestId,
   originFocusRequestId,
+  isFollowingAmbulance,
   onMapReady,
 }) {
   const map = useMap();
@@ -393,6 +395,10 @@ function MapCameraController({
   // Fit the complete OSRM driving route (including source and destination) into view
   useEffect(() => {
     if (!Array.isArray(routeCoordinates) || routeCoordinates.length < 2) {
+      return;
+    }
+    // During a trip the map follows the ambulance, so do not show the whole route
+    if (isFollowingAmbulance) {
       return;
     }
 
@@ -416,7 +422,7 @@ function MapCameraController({
         duration: 0.7,
       });
     }
-  }, [map, routeCoordinates, driverOrigin, selectedHospital]);
+  }, [map, routeCoordinates, driverOrigin, selectedHospital, isFollowingAmbulance]);
 
   // Fly to the selected destination when chosen without a source, or when Focus is tapped
   useEffect(() => {
@@ -564,6 +570,7 @@ export default function NavigationMap({
           routeCoordinates={routeCoordinates}
           focusRequestId={focusRequestId}
           originFocusRequestId={originFocusRequestId}
+          isFollowingAmbulance={Boolean(ambulancePosition)}
           onMapReady={onMapReady}
         />
 
