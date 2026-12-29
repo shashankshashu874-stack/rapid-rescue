@@ -1,0 +1,27 @@
+RAPID RESCUE - HOW TO RUN (Windows)
+
+1. Extract the zip first: right-click the zip, "Extract All", choose C:\
+   Do not start the project from inside the zip.
+
+2. Install these two programs (only once):
+   - Python    https://www.python.org/downloads
+               Tick "Add python.exe to PATH" in the installer!
+   - Node.js   https://nodejs.org   (LTS version)
+   Restart the computer after installing.
+
+3. Open the rapid_rescue folder and double-click SETUP.bat   (only once)
+   Keep the internet on. Wait for "SETUP DONE".
+
+4. Double-click START_ALL.bat
+   5 black windows open. Do not close them.
+   The browser opens 2 pages:
+     Admin page    http://localhost:3001
+     Driver page   http://localhost:3000
+
+5. Check: on the admin page, "Backend" and "MQTT" are green.
+
+6. Try it: on the admin page, click "1. Green corridor".
+
+7. To stop: close the 5 black windows.
+
+More details and help for problems: README.md
